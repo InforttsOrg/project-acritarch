@@ -65,6 +65,20 @@ $PYTHON_BIN test_server.py
 echo "✓ MCP server response schema validation: PASS"
 echo "✓ Multi-service Swagger & OpenAPI aggregation: PASS"
 
+# Credential guard: fail closed if any .env variant files are tracked
+if git -C "$PROJECT_DIR" rev-parse --git-dir > /dev/null 2>&1; then
+  tracked=$(git -C "$PROJECT_DIR" ls-files)
+  leaked=$(printf '%s\n' "$tracked" | grep -E '(^|/)\.env(\.local|\.production|\.development)?$' || true)
+  if [ -n "$leaked" ]; then
+    echo "error: credential files are tracked and must never be committed:" >&2
+    printf '   %s\n' $leaked >&2
+    exit 1
+  fi
+  echo "✓ no tracked credential files"
+else
+  echo "  ⏭️  not a git checkout — credential guard skipped"
+fi
+
 if [ "$TEST_ONLY" -eq 1 ]; then
   echo "🚀 Validation Succeeded (--test-only). Project Acritarch is production-ready."
   echo "ℹ️  .version left untouched at $CURRENT_VERSION."
