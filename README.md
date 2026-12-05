@@ -68,3 +68,13 @@ To verify Markdown parsing, run JSON-RPC schema tests without touching the versi
 ```
 Omitting `--test-only` performs the same validation and also bumps the patch
 version in `.version` (the release path used by maintainers).
+
+## Serverless (Cloudflare Worker + KV)
+
+```bash
+cd server
+node --test worker.test.mjs                                   # run unit tests
+python3 export-kv.py > /tmp/acritarch-kv.json                 # export registry & specs
+wrangler kv bulk put --binding ACRITARCH_KV /tmp/acritarch-kv.json --remote
+wrangler deploy                                               # deploy to Cloudflare Workers (acritarch-backend)
+```

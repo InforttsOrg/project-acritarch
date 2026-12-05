@@ -1,0 +1,14 @@
+name = "acritarch-backend"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+[vars]
+ENVIRONMENT = "production"
+FRONTEND_URL = "https://docs.infortts.site"
+
+[[kv_namespaces]]
+binding = "ACRITARCH_KV"
+id = "786bf579a67f4cd28e437e9eeb6d9487"
