@@ -1,13 +1,31 @@
 name: acritarch CI
+
 on:
   push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, ARM64]
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Run validation
-        run: ./validate-release.sh
+      - name: Set up Python environment
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install -q -r server/requirements.txt
+      - name: Validate (release gate, test-only)
+        run: ./validate-release.sh --test-only
+      - name: Cleanup
+        if: always()
+        uses: InforttsOrg/ci-actions/cleanup@main
+        with:
+          extra-paths: "venv"
