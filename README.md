@@ -1,5 +1,13 @@
 # 🧬 Project Acritarch — Agent-First Docs & MCP Gateway
 
+<!-- github-badges:start -->
+[![Stars](https://img.shields.io/github/stars/InforttsOrg/project-acritarch?style=flat-square&logo=github)](https://github.com/InforttsOrg/project-acritarch/stargazers) [![Forks](https://img.shields.io/github/forks/InforttsOrg/project-acritarch?style=flat-square&logo=github)](https://github.com/InforttsOrg/project-acritarch/network/members) [![Watchers](https://img.shields.io/github/watchers/InforttsOrg/project-acritarch?style=flat-square&logo=github)](https://github.com/InforttsOrg/project-acritarch/watchers) [![Issues](https://img.shields.io/github/issues/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/issues) [![Pull Requests](https://img.shields.io/github/issues-pr/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/pulls) [![Contributors](https://img.shields.io/github/contributors/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/graphs/contributors)
+
+[![Last Commit](https://img.shields.io/github/last-commit/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/commits) [![Commit Activity](https://img.shields.io/github/commit-activity/m/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/pulse) [![Top Language](https://img.shields.io/github/languages/top/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch) [![Repo Size](https://img.shields.io/github/repo-size/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch) [![License](https://img.shields.io/github/license/InforttsOrg/project-acritarch?style=flat-square)](https://github.com/InforttsOrg/project-acritarch) [![Release](https://img.shields.io/github/v/release/InforttsOrg/project-acritarch?include_prereleases&style=flat-square)](https://github.com/InforttsOrg/project-acritarch/releases) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/InforttsOrg/project-acritarch/pulls)
+
+[![CI: Ci](https://github.com/InforttsOrg/project-acritarch/actions/workflows/ci.yml/badge.svg)](https://github.com/InforttsOrg/project-acritarch/actions/workflows/ci.yml)
+<!-- github-badges:end -->
+
 > **Status:** Operational — Swagger API Hub + MCP Gateway serving
 > **Operational Domain:** `docs.infortts.site`
 > **Private Container Network Port:** `8035`
@@ -78,3 +86,27 @@ python3 export-kv.py > /tmp/acritarch-kv.json                 # export registry 
 wrangler kv bulk put --binding ACRITARCH_KV /tmp/acritarch-kv.json --remote
 wrangler deploy                                               # deploy to Cloudflare Workers (acritarch-backend)
 ```
+
+<!-- github-insights:start -->
+
+---
+
+## Star History
+
+<a href="https://star-history.com/#InforttsOrg/project-acritarch&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=InforttsOrg/project-acritarch&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=InforttsOrg/project-acritarch&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=InforttsOrg/project-acritarch&type=Date" />
+  </picture>
+</a>
+
+## Contributors & Activity
+
+<a href="https://github.com/InforttsOrg/project-acritarch/graphs/contributors">
+  <img alt="Contributors" src="https://contrib.rocks/image?repo=InforttsOrg/project-acritarch" />
+</a>
+
+- [Pulse & Summary](https://github.com/InforttsOrg/project-acritarch/pulse) · [Commit Activity](https://github.com/InforttsOrg/project-acritarch/graphs/commit-activity) · [Contributors Graph](https://github.com/InforttsOrg/project-acritarch/graphs/contributors) · [Network Graph](https://github.com/InforttsOrg/project-acritarch/network) · [Issues](https://github.com/InforttsOrg/project-acritarch/issues) · [Pull Requests](https://github.com/InforttsOrg/project-acritarch/pulls)
+
+<!-- github-insights:end -->
