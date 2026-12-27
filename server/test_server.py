@@ -122,6 +122,13 @@ class TestAcritarchCore(unittest.TestCase):
         self.assertTrue(entry["has_dev_script"])
         self.assertTrue(entry["has_release_gate"])
 
+    def test_project_path_traversal_is_rejected(self):
+        """Untrusted project IDs cannot resolve outside the projects root."""
+        import parser as parser_module
+
+        self.assertEqual(parser_module._resolve_project_dir("../secrets"), "")
+        self.assertEqual(parser_module._resolve_project_dir("nested/project"), "")
+
 
 if __name__ == "__main__":
     unittest.main()
